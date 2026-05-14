@@ -1,7 +1,6 @@
-<form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
-  <input type="text" formControlName="query" />
-  <button type="submit">Search</button>
-</form>
+<div>
+  <input type="text" [formControl]="query" placeholder="Type to search..." />
+</div>
 
 @if (loading()) {
   <div>loading</div>

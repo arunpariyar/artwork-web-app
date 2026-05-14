@@ -2,8 +2,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ArtworkType } from '../../models/artwork';
 import { ArtworkService } from '../../shared/services/artwork-service';
 import { Router } from '@angular/router';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { filter } from 'rxjs';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 @Component({
   selector: 'app-artwork-list',
   imports: [ReactiveFormsModule],
@@ -19,9 +19,7 @@ export class ArtworkList implements OnInit {
   error = signal(false);
   errorMessage = signal('');
 
-  searchForm = new FormGroup({
-    query: new FormControl('', [Validators.required]),
-  });
+  query = new FormControl('', [Validators.required]);
 
   ngOnInit(): void {
     this.artworkService.getArtworks().subscribe({
@@ -36,20 +34,19 @@ export class ArtworkList implements OnInit {
         this.errorMessage.set(error.message);
       },
     });
+
+    this.query.valueChanges.pipe(debounceTime(300), distinctUntilChanged()).subscribe((input) => {
+      if (input) {
+        const filteredSearch = this.artworks().filter((artwork) =>
+          artwork.title.toLowerCase().includes(input.toLowerCase()),
+        );
+
+        this.results.set(filteredSearch);
+      }
+    });
   }
 
   handleBtn(id: string) {
     this.router.navigate([`/details/${id}`]);
-  }
-
-  onSubmit() {
-    const { query } = this.searchForm.value;
-    if (query) {
-      const filteredSearch = this.artworks().filter((artwork) =>
-        artwork.title.toLowerCase().includes(query.toLowerCase()),
-      );
-
-      this.results.set(filteredSearch);
-    }
   }
 }
