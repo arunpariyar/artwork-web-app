@@ -1,0 +1,1 @@
+{"version":3,"file":"artwork.d.ts","sourceRoot":"","sources":["../../src/model/artwork.ts"],"names":[],"mappings":"AAAA,UAAU,OAAO;IACf,EAAE,EAAE,MAAM,CAAC;IACX,IAAI,EAAE,MAAM,CAAC;IACb,KAAK,EAAE,MAAM,CAAC;IACd,MAAM,EAAE,MAAM,CAAC;IACf,aAAa,EAAE,MAAM,CAAC;CACvB;AAED,eAAe,OAAO,CAAC"}
