@@ -1,0 +1,22 @@
+<form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+  <input type="text" formControlName="query" />
+  <button type="submit">Search</button>
+</form>
+
+@if (loading()) {
+  <div>loading</div>
+} @else if (error()) {
+  <div>{{ errorMessage() }}</div>
+} @else {
+  @for (artwork of results(); track artwork.id) {
+    <ul>
+      <li>
+        <div class="artwork">
+          <p>{{ artwork.id }}</p>
+          <p>{{ artwork.title }}</p>
+          <button (click)="handleBtn(artwork.id)">view details</button>
+        </div>
+      </li>
+    </ul>
+  }
+}
