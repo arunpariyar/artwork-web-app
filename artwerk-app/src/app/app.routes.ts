@@ -4,7 +4,7 @@ import { Artwork } from './pages/artwork/artwork';
 
 export const routes: Routes = [
   {
-    path: 'details',
+    path: '',
     component: ArtworkList,
   },
   {
