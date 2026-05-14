@@ -2,7 +2,9 @@ import express from "express";
 import cors from "cors";
 import db from "./db/db.js";
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:4200",
+}));
 app.use(express.json());
 app.use("/getAllArtworks/:id", (req, res) => {
     const { id } = req.params;
