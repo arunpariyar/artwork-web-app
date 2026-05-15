@@ -13,7 +13,7 @@
         <div class="artwork">
           <p>{{ artwork.id }}</p>
           <p>{{ artwork.title }}</p>
-          <button (click)="handleBtn(artwork.id)">view details</button>
+          <button [routerLink]="['/details', artwork.id]">view details</button>
         </div>
       </li>
     </ul>

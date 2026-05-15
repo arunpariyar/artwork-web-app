@@ -1,6 +1,12 @@
-<div>
-  <p>{{ artwork()?.id }}</p>
-  <p>{{ artwork()?.title }}</p>
-  <p>{{ artwork()?.name }}</p>
-  <p>{{ artwork()?.artist }}</p>
-</div>
+@if (loading()) {
+  <p>loading...</p>
+} @else if (error()) {
+  <p>{{ errorMessage() }}</p>
+} @else {
+  <div>
+    <p>{{ artwork()?.id }}</p>
+    <p>{{ artwork()?.title }}</p>
+    <p>{{ artwork()?.name }}</p>
+    <p>{{ artwork()?.artist }}</p>
+  </div>
+}

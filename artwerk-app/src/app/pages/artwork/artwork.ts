@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 import { ArtworkService } from '../../shared/services/artwork-service';
 import { ArtworkType } from '../../models/artwork';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-artwork',
@@ -10,20 +11,38 @@ import { ArtworkType } from '../../models/artwork';
   styleUrl: './artwork.css',
 })
 export class Artwork implements OnInit {
-  private activateRoute = inject(ActivatedRoute);
+  private route = inject(ActivatedRoute);
   artworkService = inject(ArtworkService);
-  artwork = signal<ArtworkType | null>(null);
-  readonly artworkId: string;
 
-  constructor() {
-    this.artworkId = this.activateRoute.snapshot.paramMap.get('id') as string;
-  }
+  artwork = signal<ArtworkType | null>(null);
+  loading = signal(false);
+  errorMessage = signal('');
+  error = signal(false);
+
+  constructor() {}
 
   ngOnInit(): void {
-    this.artworkService.getArtworkById(this.artworkId).subscribe({
-      next: (artwork) => {
-        this.artwork.set(artwork);
-      },
-    });
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) {
+      this.error.set(true);
+      this.errorMessage.set('ArtworkID is missing');
+      return;
+    }
+
+    this.loading.set(true);
+    this.errorMessage.set('');
+
+    this.artworkService
+      .getArtworkById(id)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (artwork) => {
+          this.artwork.set(artwork);
+        },
+        error: (error) => {
+          this.error.set(true);
+          this.errorMessage.set(error);
+        },
+      });
   }
 }
